@@ -149,7 +149,7 @@ h1 {
 .meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1rem;
+  gap: 0.25rem 0.5rem;
   margin-top: 1.5rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
@@ -224,6 +224,11 @@ li+li {
 
 li::marker {
   color: var(--accent);
+}
+
+p,li {
+  hyphens: auto;
+  text-align: justify;
 }
 
 hr {
