@@ -341,7 +341,7 @@
 
     <div class="wrap">
       <header class="masthead">
-        <a class="brand" href="../../index.html" id="top">${sn}</a>
+        <a class="brand" href="/" id="top">${sn}</a>
         <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch theme">
           ${icon({ s: 20, id: "icon-sun" }, '<circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />')}
           ${icon({ s: 20, id: "icon-moon", join: 1, hidden: 1 }, '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />')}
@@ -371,8 +371,8 @@
           © <span id="current-year">${now.getFullYear()}</span> ${sn}. All rights reserved.
         </div>
         <div class="legal">
-          <a href="../../privacy.html">Privacy Policy</a> |
-          <a href="../../terms.html">Terms of Service</a>
+          <a href="/privacy">Privacy Policy</a> |
+          <a href="/terms">Terms of Service</a>
         </div>
       </footer>
     </div>
