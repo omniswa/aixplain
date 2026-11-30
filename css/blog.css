@@ -196,12 +196,15 @@ h2+h3 {
 p {
   max-width: 65ch;
   text-wrap: pretty;
+  hyphens: auto;
+  text-align: justify;
 }
 
 a {
   color: var(--accent);
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
+  word-break: break-all;
 }
 
 a:hover {
@@ -224,11 +227,6 @@ li+li {
 
 li::marker {
   color: var(--accent);
-}
-
-p,li {
-  hyphens: auto;
-  text-align: justify;
 }
 
 hr {
