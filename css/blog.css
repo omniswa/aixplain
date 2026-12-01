@@ -136,7 +136,6 @@ article>header {
 h1 {
   font: 700 clamp(2.1rem, 1.4rem + 3.4vw, 3.4rem)/1.08 var(--font-head);
   letter-spacing: -0.02em;
-  text-wrap: balance;
 }
 
 .deck {
@@ -160,7 +159,6 @@ h1 {
 h2,
 h3 {
   scroll-margin-top: 1rem;
-  text-wrap: balance;
 }
 
 h2 {
