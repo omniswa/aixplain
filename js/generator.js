@@ -15,30 +15,30 @@
   /* Paths appended to the base URL for og:url / canonical and og:image */
   const pagePath = (year, slug) => `blogs/${year}/${slug}`;
   const imagePath = (year, slug) => `images/${year}/${slug}.webp`;
-  
+
   const words = (s) => (s.trim().match(/\S+/g) || []).length;
   const slugify = (s) =>
     s
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/&/g, " and ")
-    .replace(/['’]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 80)
-    .replace(/-+$/, "");
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/&/g, " and ")
+      .replace(/['’]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 80)
+      .replace(/-+$/, "");
   const esc = (s) =>
     String(s).replace(
       /[&<>"']/g,
       (c) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      })[c],
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
   const validUrl = (v) => {
     try {
@@ -48,7 +48,7 @@
     }
   };
 
-    /* Smart quotes */
+  /* Smart quotes */
   const OPENERS = /[\s([{\u2013\u2014\u2018\u201C]/;
   const isOpen = (before) => before === "" || OPENERS.test(before);
 
@@ -82,7 +82,7 @@
     );
     let prev = "";
     let currentBlock = null;
-    for (let node; (node = walker.nextNode()); ) {
+    for (let node; (node = walker.nextNode());) {
       const parent = node.parentElement;
       const parentBlock = parent.closest(block);
       if (parentBlock !== currentBlock) {
@@ -93,48 +93,48 @@
       prev = node.nodeValue.at(-1) ?? prev; // code still counts as context
     }
   }
-  
+
   const rules = {
     title: (v) =>
       !v ?
-      "Enter a title." :
-      v.length < 10 ?
-      "Use at least 10 characters." :
-      v.length > 60 ?
-      "Keep the title to 60 characters or fewer." :
-      !slugify(v) ?
-      "Add letters or numbers so a URL slug can be created." :
-      "",
+        "Enter a title." :
+        v.length < 10 ?
+          "Use at least 10 characters." :
+          v.length > 60 ?
+            "Keep the title to 60 characters or fewer." :
+            !slugify(v) ?
+              "Add letters or numbers so a URL slug can be created." :
+              "",
     description: (v) =>
       !v ?
-      "Enter a meta description." :
-      v.length < 50 ?
-      "Use at least 50 characters." :
-      v.length > 160 ?
-      "Keep the description to 160 characters or fewer." :
-      "",
+        "Enter a meta description." :
+        v.length < 50 ?
+          "Use at least 50 characters." :
+          v.length > 160 ?
+            "Keep the description to 160 characters or fewer." :
+            "",
     content: (v) =>
       !v ?
-      "Write some Markdown content." :
-      v.length < 100 ?
-      "Write at least 100 characters of content." :
-      "",
+        "Write some Markdown content." :
+        v.length < 100 ?
+          "Write at least 100 characters of content." :
+          "",
     siteUrl: (v) =>
       v && !validUrl(v) ?
-      "Enter a full URL starting with http:// or https://." :
-      "",
+        "Enter a full URL starting with http:// or https://." :
+        "",
     siteName: (v) => (v ? "" : "Enter a site name."),
     author: (v) => (v ? "" : "Enter an author name."),
   };
   const val = (n) => el[n].value.trim();
-  
+
   function check(n) {
     const msg = rules[n](val(n));
     $("err-" + n).textContent = msg;
     el[n].setAttribute("aria-invalid", String(!!msg));
     return !msg;
   }
-  
+
   function counters() {
     const t = el.title.value.trim().length,
       d = el.description.value.trim().length;
@@ -147,7 +147,7 @@
     $("slug-out").textContent =
       (slugify(el.title.value) || "your-title") + ".html";
   }
-  
+
   const touched = new Set();
   for (const n of fields) {
     el[n].addEventListener("input", () => {
@@ -161,7 +161,7 @@
       }
     });
   }
-  
+
   /* Markdown -> processed HTML */
   function renderBody(md, base) {
     const origin = new URL(base).origin;
@@ -178,13 +178,13 @@
         (/^(href|src)$/i.test(a.name) && /^\s*javascript:/i.test(a.value))
       )
         n.removeAttribute(a.name);
-    }), );
+    }),);
     doc.querySelectorAll("h1").forEach((h) => {
       const h2 = doc.createElement("h2");
       h2.innerHTML = h.innerHTML;
       h.replaceWith(h2);
     });
-    
+
     doc.querySelectorAll("a[href]").forEach((a) => {
       try {
         const u = new URL(a.getAttribute("href"), base);
@@ -196,7 +196,7 @@
         /* leave as is */
       }
     });
-    
+
     doc.querySelectorAll("table").forEach((table, i) => {
       if (table.closest(".table-wrap")) return;
       table
@@ -217,7 +217,7 @@
       table.replaceWith(wrap);
       wrap.append(table);
     });
-    
+
     doc.querySelectorAll("pre").forEach((p) => p.setAttribute("tabindex", "0"));
     doc.querySelectorAll("img").forEach((img) => {
       img.setAttribute("loading", "lazy");
@@ -226,10 +226,10 @@
     smartQuotes(doc.body);
     return { html: doc.body.innerHTML, wordCount: words(doc.body.textContent) };
   }
-  
+
   const icon = (attrs, inner) =>
     `<svg width="${attrs.s}" height="${attrs.s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"${attrs.join ? ' stroke-linejoin="round"' : ""} aria-hidden="true"${attrs.id ? ` id="${attrs.id}"` : ""}${attrs.hidden ? " hidden" : ""}>${inner}</svg>`;
-  
+
   function buildPage() {
     const title = curl(val("title")),
       description = curl(val("description"));
@@ -258,7 +258,7 @@
       d = esc(description),
       a = esc(author),
       sn = esc(siteName);
-    
+
     const ld = {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -279,7 +279,7 @@
     const ldJson = JSON.stringify(ld, null, 2)
       .replace(/</g, "\\u003c")
       .replace(/\n/g, "\n      ");
-    
+
     return {
       slug,
       text: `<!doctype html>
@@ -296,24 +296,23 @@
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f4f7f9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e151c" media="(prefers-color-scheme: dark)" />${
-      pageUrl
-        ? `
+    <meta name="theme-color" content="#0e151c" media="(prefers-color-scheme: dark)" />${pageUrl
+          ? `
     <link rel="canonical" href="${esc(pageUrl)}" />`
-        : ""
-    }
+          : ""
+        }
     <link rel="alternate" type="application/rss+xml" title="${sn}" href="${base}feed.xml" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="${sn}" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="${t}" />
-    <meta property="og:description" content="${d}" />${
-      pageUrl
-        ? `
+    <meta property="og:description" content="${d}" />${pageUrl
+          ? `
     <meta property="og:url" content="${esc(pageUrl)}" />`
-        : ""
-    }
+          : ""
+        }
     <meta property="og:image" content="${esc(image)}" />
+    <meta property="og:image" content="https://aixplain.pages.dev/default-og.webp" />
     <meta property="og:image:type" content="image/webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -415,11 +414,11 @@
 `,
     };
   }
-  
+
   /* Actions */
   const status = $("status");
   let timer;
-  
+
   function say(msg, isError) {
     status.textContent = msg;
     status.toggleAttribute("data-error", !!isError);
@@ -428,7 +427,7 @@
       status.textContent = "";
     }, 4000);
   }
-  
+
   function validateAll() {
     let first = null;
     for (const n of fields) {
@@ -450,7 +449,7 @@
     );
     return false;
   };
-  
+
   $("form").addEventListener("submit", (e) => {
     e.preventDefault();
     if (!validateAll() || !ready()) return;
@@ -467,7 +466,7 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     say("Downloaded " + slug + ".html");
   });
-  
+
   $("btn-copy").addEventListener("click", async () => {
     if (!validateAll() || !ready()) return;
     try {
@@ -477,6 +476,6 @@
       say("Copy was blocked. Use Download HTML instead.", true);
     }
   });
-  
+
   counters();
 })();
