@@ -155,10 +155,12 @@ function say(message) {
   timer = setTimeout(() => delete toast.dataset.show, 2200);
 }
 $("btn-share").addEventListener("click", async () => {
+  const shareUrl = new URL(location.href);
+  shareUrl.hash = "";
   const data = {
     title: document.title,
     text: document.querySelector('meta[name="description"]').content,
-    url: location.href,
+    url: shareUrl.href,
   };
   try {
     if (navigator.share) {
@@ -169,7 +171,7 @@ $("btn-share").addEventListener("click", async () => {
     if (err.name === "AbortError") return;
   }
   try {
-    await navigator.clipboard.writeText(location.href);
+    await navigator.clipboard.writeText(shareUrl.href);
     say("Link copied");
   } catch {
     say("Copy the link from your browser’s address bar");

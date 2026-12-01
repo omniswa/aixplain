@@ -196,8 +196,6 @@ h2+h3 {
 p {
   max-width: 65ch;
   text-wrap: pretty;
-  hyphens: auto;
-  text-align: justify;
 }
 
 a {
@@ -488,7 +486,7 @@ footer {
   html {
     scroll-behavior: auto;
   }
-  
+
   *,
   *::before,
   *::after {
