@@ -133,6 +133,11 @@ article>header {
   padding-block: 2.5rem 1rem;
 }
 
+article a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 h1 {
   font: 700 clamp(2.1rem, 1.4rem + 3.4vw, 3.4rem)/1.08 var(--font-head);
   letter-spacing: -0.02em;
@@ -200,7 +205,6 @@ a {
   color: var(--accent);
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
-  word-break: break-all;
 }
 
 a:hover {
