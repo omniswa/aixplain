@@ -312,7 +312,7 @@
           : ""
         }
     <meta property="og:image" content="${esc(image)}" />
-    <meta property="og:image" content="https://aixplain.pages.dev/default-og.webp" />
+    <meta property="og:image" content="https://aixplain.pages.dev/aixplain-home.webp" />
     <meta property="og:image:type" content="image/webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -444,7 +444,7 @@
   const ready = () => {
     if (window.marked) return true;
     say(
-      "Markdown library failed to load. Check your connection and reload.",
+      "Markdown library failed to load. Try again later.",
       true,
     );
     return false;
