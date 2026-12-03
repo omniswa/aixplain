@@ -5,8 +5,16 @@
     <link>https://aixplain.pages.dev/</link>
     <description>Short, plain-language articles on whatever is trending in tech, culture, money, and the internet.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://aixplain.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>AI Internet Security Is Entering a New Era of Risk</title>
+      <link>https://aixplain.pages.dev/blogs/2026/ai-internet-security-is-entering-a-new-era-of-risk</link>
+      <guid isPermaLink="true">https://aixplain.pages.dev/blogs/2026/ai-internet-security-is-entering-a-new-era-of-risk</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>xclnt-sensai</dc:creator>
+      <description>OpenAI, Google and Microsoft back urgent encryption upgrades as AI advances expose new questions about internet security, cryptography and digital trust.</description>
+    </item>
     <item>
       <title>Nvidia Vera Rubin Heads to Orbit in SpaceX AI Bet</title>
       <link>https://aixplain.pages.dev/blogs/2026/nvidia-vera-rubin-heads-to-orbit-in-spacex-ai-bet</link>
