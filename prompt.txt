@@ -1,6 +1,49 @@
-## PART 1: TREND RESEARCH
+# WRITING PROMPT
 
-Search the web and find **5 trending topics** from the **last 72 hours**. Cover **at least 4 different categories** from this list:
+Topic: [TOPIC]
+
+Read xclnt-sensai-persona.md and search the web before writing anything. Do not rely on memory for anything current.
+
+## THE ARTICLE
+
+Write a **1,000-1,500 word** article on my topic in the xclnt-sensai voice.
+- Open with a hook no other article on this topic would use.
+- Use ## subheads and short paragraphs.
+- Attribute facts inline with links. Label anything unverified or speculative.
+- No invented statistics, quotes, or sources.
+- Use the primary keyword naturally in the first 100 words and in at least one subhead. No keyword stuffing.
+- End with a line that lands, not a summary.
+
+## OUTPUT FORMAT
+
+Output as **one Markdown code block**, ready to save as a .md file, in exactly this structure and with **no text outside the code block**:
+
+---
+title: "SEO title, 50-60 characters, includes primary keyword"
+description: "Meta description, 150-160 characters"
+---
+
+Article body in Markdown.
+
+---
+Sources:
+  - "Source name", "https://..."
+
+Formatting rules:
+- Use ## for subheads only. **No H1** (the title comes from front matter).
+- Use straight quotes in front matter, and avoid colons inside the title (or escape them).
+- Use only the front matter fields above.
+- After the code block, add one line: the character counts for title and description.
+
+## FINAL CHECK (do silently before responding)
+
+Every fact traceable to a source you found? Dates correct? Old story not presented as breaking news? Headline matches the content? No jokes on tragedy? Character counts accurate?
+
+---
+
+# RESEARCH PROMPT
+
+Search the web and find **5 trending topics** from the **last 24 hours**. Cover **at least 4 different categories** from this list:
 
 - AI and technology
 - Entertainment and celebrity
@@ -17,51 +60,7 @@ For each topic provide:
 3. **Why it's trending**
 4. **Date of the latest development**
 5. **Sources:** 2+ credible sources with links
-6. **Your angle:** the thing most coverage is missing (add humor only if the topic suits it)
 7. **Potential blog headline**
 8. **Interest score (1-10):** an editorial estimate, with a one-line reason
 
 Then **select the strongest topic** based on relevance, audience interest, and storytelling potential. Explain why in 2 sentences.
-
-**(ONE-STEP MODE)** Continue directly to Part 2 with your selected topic.
-
-## PART 2: THE ARTICLE
-
-Write a **1,000-1,500 word** article on the selected topic in the xclnt-sensai voice.
-
-- Open with a hook no other article on this topic would use.
-- Deliver the angle stated in Part 1.
-- Use `##` subheads and short paragraphs.
-- Attribute facts inline with links. Label anything unverified or speculative.
-- No invented statistics, quotes, or sources.
-- Use the primary keyword naturally in the first 100 words and in at least one subhead. No keyword stuffing.
-- End with a line that lands, not a summary.
-
-## PART 3: OUTPUT FORMAT
-
-Output Part 1 as plain text for my review.
-
-Output Part 2 as **one Markdown code block**, ready to save as a `.md` file, in exactly this structure and with **no text outside the code block**:
-
-```markdown
----
-title: "SEO title, 50-60 characters, includes primary keyword"
-description: "Meta description, 150-160 characters"
----
-
-Article body in Markdown.
-
----
-Sources:
-  - "Source name", "https://..."
-```
-
-Formatting rules:
-- Use `##` for subheads only. **No H1** (the title comes from front matter).
-- Use straight quotes in front matter, and avoid colons inside the title (or escape them).
-- Use only the front matter fields above.
-- After the code block, add one line: the character counts for `title` and `description`.
-
-## FINAL CHECK (do silently before responding)
-
-Every fact traceable to a source you found? Dates correct? Headline matches the content? No jokes on tragedy? Character counts accurate?
